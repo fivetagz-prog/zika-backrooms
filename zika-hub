@@ -7,7 +7,7 @@ local Workspace = game:GetService("Workspace")
 local player = Players.LocalPlayer
 local aimbotEnabled = false
 local espEnabled = false
-local selectedPart = "Auto" -- Options: "Head", "Torso", "Auto"
+local selectedPart = "Auto"
 local activeESPs = {} 
 
 local validTargets = {
@@ -256,7 +256,6 @@ headBtn.MouseButton1Click:Connect(function() sfxClick:Play() selectedPart = "Hea
 torsoBtn.MouseButton1Click:Connect(function() sfxClick:Play() selectedPart = "Torso" updatePartUI() end)
 autoBtn.MouseButton1Click:Connect(function() sfxClick:Play() selectedPart = "Auto" updatePartUI() end)
 
-instance to aim at
 local function targetLimbSelector(model)
 	local head = model:FindFirstChild("Head")
 	local torso = model:FindFirstChild("Torso") or model:FindFirstChild("UpperTorso") or model:FindFirstChild("HumanoidRootPart")
@@ -309,7 +308,6 @@ local function updateESP()
 			
 			if espEnabled and humanoid and hrp and humanoid.Health > 0 then
 				if not activeESPs[obj] then
-					-- Higlight Depth or Idk
 					local highlight = Instance.new("Highlight")
 					highlight.FillColor = Color3.fromRGB(0, 255, 255)     
 					highlight.OutlineColor = Color3.fromRGB(138, 43, 226) 
